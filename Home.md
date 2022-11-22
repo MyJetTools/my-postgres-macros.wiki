@@ -249,7 +249,7 @@ let result: Vec<KeyValueDto>  = postgres_client
 under the hood, it generates and executes code such as
 
 ```SQL
-SELECT client_id, key, value FROM {TABLE_NAME} WHERE client_id = $1, key = $2
+SELECT client_id, key, value FROM {TABLE_NAME} WHERE client_id = $1 AND key = $2
 ```
 
 
