@@ -39,5 +39,5 @@ pub struct GetInputParam {
 Generates into
 
 ```SQL
-WHERE from_amount > $1 AND key = $2
+WHERE from_amount > $1 AND key < $2
 ```
