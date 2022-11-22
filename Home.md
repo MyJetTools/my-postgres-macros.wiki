@@ -292,3 +292,11 @@ let result: Vec<Option>  = postgres_client
             .await?;
 ```
 
+### Bulk select rows
+
+This use-case is useful if we want to do a similar SQL requests and we do not want to pay round trip TCP expenses.
+
+For instance - we have authentication case and we want to aggregate requests and execute them in bulk.
+
+
+
