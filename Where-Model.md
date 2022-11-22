@@ -39,5 +39,24 @@ pub struct GetInputParam {
 Generates into
 
 ```SQL
-WHERE from_amount > $1 AND key < $2
+WHERE from_amount > $1 AND to_amount < $2
+```
+
+
+### In Operator
+
+```rust
+#[derive(WhereInputData)]
+pub struct GetInputParam {
+    #[operator(">")]
+    pub from_amount: i64,
+    #[operator("<")]
+    pub to_amount: i64,
+    pub status: Vec<i32>
+}
+```
+Generates into
+
+```SQL
+WHERE from_amount > $1 AND to_amount < $2 AND status IN ($3, $4, $5, ...)
 ```
