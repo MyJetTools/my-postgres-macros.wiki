@@ -2,7 +2,7 @@
 
 Single Model generates AND bounded where condition
 
-###Plain simple Fields
+### Plain simple Fields
 
 ```rust
 #[derive(WhereInputData)]
