@@ -160,6 +160,49 @@ INSERT INTO {TABLE_NAME} SET value = $3) WHERE client_id = $1, key = $2
 ON CONFLICT ON CONSTRAINT {PK_NAME} DO UPDATE SET ($3)
 ```
 
+### Insert if not exists use-case
+
+```rust
+#[derive(InsertDbEntity)]
+pub struct KeyValueDto {
+    pub client_id: String,
+    pub key: String,
+    pub value: String,
+}
+
+
+let postgres_client: MyPostgres = ...
+
+let insert_entity = KeyValueDto {
+            client_id,
+            key,
+            value,
+        };
+
+postgres_client
+            .insert_db_entity_if_not_exists(&insert_entity, TABLE_NAME, PK_NAME)
+            .await?;
+
+
+```
+```rust
+
+// With telemetry
+           
+let my_telemetry: Option<&MyTelemetry> = ..;
+postgres_client.insert_db_entity_if_not_exists(&insert_entity, TABLE_NAME, PK_NAME, my_telemetry)
+            .await?;
+            
+```
+
+under the hood, it generates and executes code such as
+
+```SQL
+INSERT INTO {TABLE_NAME} SET value = $3) WHERE client_id = $1, key = $2
+ON CONFLICT DO NOTHING
+```
+
+
 ### Select use-case
 
 works as a simple SQL Request with Fields
