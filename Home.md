@@ -287,7 +287,7 @@ let result: Option<KeyValueDto>  = postgres_client
 ```rust
 // With Telemetry
 let my_telemetry: Option<&MyTelemetry> = ..;
-let result: Vec<Option>  = postgres_client
+let result: Option<KeyValueDto>  = postgres_client
             .query_rows(TABLE_NAME, &where_dto, telemetry_context)
             .await?;
 ```
@@ -311,18 +311,11 @@ pub struct BulkSelectKeyValueDto {
     pub value: String,
 }
 
-#[derive(SelectDbEntity, InsertOrUpdateDbEntity)]
-pub struct KeyValueDto {
-    #[primary_key]
-    pub client_id: String,
-    #[primary_key]
-    pub key: String,
-    pub value: String,
-}
+
 
 let select_builder = BulkSelectBuilder::new(TABLE_NAME, keys);
 
-let mut db_rows: Vec<KeyValueDto> = self
+let db_rows: Vec<KeyValueDto> = self
   .postgress
   .bulk_query_rows_with_transformation(&select_builder).await?;
 ```
@@ -339,10 +332,18 @@ pub struct BulkSelectKeyValueDto {
     pub value: String,
 }
 
+#[derive(SelectDbEntity, InsertOrUpdateDbEntity)]
+pub struct KeyValueDto {
+    #[primary_key]
+    pub client_id: String,
+    #[primary_key]
+    pub key: String,
+    pub value: String,
+}
 
 let select_builder = BulkSelectBuilder::new(TABLE_NAME, keys);
 
-let mut db_rows: Vec<KeyValueDto> = self
+let db_rows: Vec<KeyValueDto> = self
        .postgress
             .bulk_query_rows(
                 &select_builder,
