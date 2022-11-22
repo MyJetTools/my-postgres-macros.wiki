@@ -240,23 +240,55 @@ let result: Vec<KeyValueDto>  = postgres_client
             
 ```
 ```rust
+// With Telemetry
 let my_telemetry: Option<&MyTelemetry> = ..;
 let result: Vec<KeyValueDto>  = postgres_client
             .query_rows(TABLE_NAME, &where_dto, telemetry_context)
             .await?;
 ```
+under the hood, it generates and executes code such as
+
+```SQL
+SELECT client_id, key, value FROM {TABLE_NAME} WHERE client_id = $1, key = $2
+```
 
 
-#### to get rows
+#### to get a single row
 
 ```rust
 
-let client: tokio_postgres::Client = ...
+#[derive(WhereInputData)]
+pub struct GetInputParam {
+    pub client_id: String,
+    pub key: String,
+}
 
-let query = format!("SELECT * FROM {TABLE_NAME} WHERE client_id=$1");
-let result =
-            KeyValueDto::query_rows(self.client.as_ref(), query.as_str(), &[&client_id])
-                .await?;
-            
+#[derive(SelectDbEntity)]
+pub struct KeyValueDto {
+    pub client_id: String,
+    pub key: String,
+    pub value: String,
+}
+
+
+let postgres_client: MyPostgres = ...
+
+let where_dto = GetInputParam{
+  client_id: //Whatever
+  key: //Whatever
+}
+
+let result: Option<KeyValueDto>  = postgres_client
+            .query_single_row(TABLE_NAME, &where_dto)
+            .await?;
+                        
+```
+
+```rust
+// With Telemetry
+let my_telemetry: Option<&MyTelemetry> = ..;
+let result: Vec<Option>  = postgres_client
+            .query_rows(TABLE_NAME, &where_dto, telemetry_context)
+            .await?;
 ```
 
