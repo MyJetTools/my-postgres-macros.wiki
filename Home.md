@@ -110,15 +110,24 @@ INSERT INTO {TABLE_NAME} SET value = $3) WHERE client_id = $1, key = $2,
 ```
 
 ### Insert or Update use-case
-Primary Key - is not participated in update operations as fields to update but used to identify the record we want to update;
 
 To mark primary keys attr #[primary_key] is used
 
-as well as required the name of PartitionKey
+as well as the name of the primary key is required
+
 
 ```rust
+#[derive(InsertOrUpdateDbEntity)]
+pub struct KeyValueDto {
+    #[primary_key]
+    pub client_id: String,
+    #[primary_key]
+    pub key: String,
+    pub value: String,
+}
 
-let client: tokio_postgres::Client = ...
+
+let postgres_client: MyPostgres = ...
 
 let insert_or_update_entity = KeyValueDto {
             client_id,
@@ -126,8 +135,19 @@ let insert_or_update_entity = KeyValueDto {
             value,
         };
 
-insert_or_update_entity
-            .insert_or_update_db_entity(self.client.as_ref(), TABLE_NAME, PK_NAME)
+postgres_client
+            .insert_or_update_db_entity(&insert_or_update_entity, TABLE_NAME, PK_NAME)
+            .await?;
+
+
+```
+
+```rust
+
+// With telemetry
+           
+let my_telemetry: Option<&MyTelemetry> = ..;
+postgres_client.insert_or_update_db_entity(&insert_or_update_entity, TABLE_NAME, PK_NAME, my_telemetry)
             .await?;
             
 ```
