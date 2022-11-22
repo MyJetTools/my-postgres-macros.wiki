@@ -1,10 +1,10 @@
 # my-postgres-macros
 
-Macros uses tokio_postgres cargo package to generate requests;
+Macros uses the tokio_postgres cargo package to generate requests;
 For Date time - DateTimeAsMicroseconds is used
 
 
-All the usecases are going to presented by simple Client KeyValue usecases.
+All the use cases are going to be presented by simple Client KeyValue use cases.
 
 Let's say we want to save a string key/value for each client
 
@@ -23,7 +23,7 @@ pub struct KeyValueDto {
 
 
 ```rust
-#[derive(PostgresInsertModel)]
+#[derive(InsertDbEntity)]
 pub struct KeyValueDto {
     pub client_id: String,
     pub key: String,
@@ -31,7 +31,7 @@ pub struct KeyValueDto {
 }
 ```
 
-this macros generates the method which we can use
+this macro generates the method which we can use
 
 ```rust
 
@@ -43,9 +43,17 @@ let insert_entity = KeyValueDto {
             value,
         };
 
+//With no telemetry
             
-insert_entity.insert_db_entity(self.client.as_ref(), TABLE_NAME)
+postgres_client.insert_db_entity(&insert_entity, TABLE_NAME)
             .await?;
+
+//With telemetry
+           
+let my_telemetry: Option<&MyTelemetry> = ..;
+postgres_client.insert_db_entity(&insert_entity, TABLE_NAME, my_telemetry)
+            .await?;
+
             
 ```
 
