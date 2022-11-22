@@ -320,11 +320,31 @@ pub struct KeyValueDto {
     pub value: String,
 }
 
-        let select_builder = BulkSelectBuilder::new(TABLE_NAME, keys);
+let select_builder = BulkSelectBuilder::new(TABLE_NAME, keys);
 
-        let mut db_rows: Vec<KeyValueDto> = self
-            .postgress
-            .bulk_query_rows_with_transformation(
+let mut db_rows: Vec<KeyValueDto> = self
+  .postgress
+  .bulk_query_rows_with_transformation(&select_builder).await?;
+```
+
+or - if let's say we do not want optional values - we can transform them with the request with transformation
+
+```rust
+#[derive(BulkSelectDbEntity)]
+pub struct BulkSelectKeyValueDto {
+    #[line_no]
+    pub line_no: i32,
+    pub client_id: String,
+    pub key: String,
+    pub value: String,
+}
+
+
+let select_builder = BulkSelectBuilder::new(TABLE_NAME, keys);
+
+let mut db_rows: Vec<KeyValueDto> = self
+       .postgress
+            .bulk_query_rows(
                 &select_builder,
                 |input, db_row: Option<BulkSelectKeyValueDto>| {
                     if let Some(db_row) = db_row {
@@ -345,4 +365,3 @@ pub struct KeyValueDto {
             )
             .await?;
 ```
-
