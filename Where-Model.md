@@ -19,12 +19,12 @@ WHERE client_id = $1 AND key = $2
 
 ### Operators
 Supported operators
-* "=" - Equal;
-* "!=" or "<>" - Not equal
-* ">"
-* "<"
-* ">="
-* "<="
+* "**=**" - Equal;
+* "**!=**" or "**<>**" - Checks if the values of two operands are equal or not, if values are not equal then the condition becomes true.
+* "**>**" - Checks if the value of the left operand is greater than the value of the right operand, if yes then the condition becomes true.
+* "**<**" - Checks if the value of the left operand is less than the value of the right operand, if yes then the condition becomes true.
+* "**>=**" - Checks if the value of the left operand is greater than or equal to the value of the right operand, if yes then the condition becomes true.
+* "**<=**" - Checks if the value of the left operand is less than or equal to the value of the right operand, if yes then the condition becomes true.
 
 
 ```rust
