@@ -205,22 +205,45 @@ ON CONFLICT DO NOTHING
 
 ### Select use-case
 
-works as a simple SQL Request with Fields
+Requires two types of model:
+* Select Model
+* Where model
 
-#### to get a single row
+#### to get a vector of rows
 
 ```rust
 
-let client: tokio_postgres::Client = ...
+#[derive(WhereInputData)]
+pub struct GetInputParam {
+    pub client_id: String,
+    pub key: String,
+}
 
-let query = format!("SELECT * FROM {TABLE_NAME} WHERE client_id=$1 AND key=$2");
-let result = KeyValueDto::query_single_row(
-            self.client.as_ref(),
-            query.as_str(),
-            &[&client_id, &key],
-        )
-        .await?;
+#[derive(SelectDbEntity)]
+pub struct KeyValueDto {
+    pub client_id: String,
+    pub key: String,
+    pub value: String,
+}
+
+
+let postgres_client: MyPostgres = ...
+
+let where_dto = GetInputParam{
+  client_id: //Whatever
+  key: //Whatever
+}
+
+let result: Vec<KeyValueDto>  = postgres_client
+            .query_rows(TABLE_NAME, &where_dto)
+            .await?;
             
+```
+```rust
+let my_telemetry: Option<&MyTelemetry> = ..;
+let result: Vec<KeyValueDto>  = postgres_client
+            .query_rows(TABLE_NAME, &where_dto, telemetry_context)
+            .await?;
 ```
 
 
