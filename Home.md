@@ -294,9 +294,55 @@ let result: Vec<Option>  = postgres_client
 
 ### Bulk select rows
 
-This use-case is useful if we want to do a similar SQL requests and we do not want to pay round trip TCP expenses.
+This use-case is useful if we want to do a similar SQL request and we do not want to pay round-trip TCP expenses.
 
-For instance - we have authentication case and we want to aggregate requests and execute them in bulk.
+For instance - we have an authentication case and we want to aggregate requests and execute them in bulk.
+
+line_no - is mandatory field which maps bulk requests with bulk responses
 
 
+```rust
+#[derive(BulkSelectDbEntity)]
+pub struct BulkSelectKeyValueDto {
+    #[line_no]
+    pub line_no: i32,
+    pub client_id: String,
+    pub key: String,
+    pub value: String,
+}
+
+#[derive(SelectDbEntity, InsertOrUpdateDbEntity)]
+pub struct KeyValueDto {
+    #[primary_key]
+    pub client_id: String,
+    #[primary_key]
+    pub key: String,
+    pub value: String,
+}
+
+        let select_builder = BulkSelectBuilder::new(TABLE_NAME, keys);
+
+        let mut db_rows: Vec<KeyValueDto> = self
+            .postgress
+            .bulk_query_rows_with_transformation(
+                &select_builder,
+                |input, db_row: Option<BulkSelectKeyValueDto>| {
+                    if let Some(db_row) = db_row {
+                        KeyValueDto {
+                            client_id: db_row.client_id,
+                            key: db_row.key,
+                            value: db_row.value.to_string(),
+                        }
+                    } else {
+                        KeyValueDto {
+                            client_id: input.client_id.to_string(),
+                            key: input.key.to_string(),
+                            value: "".to_string(),
+                        }
+                    }
+                },
+                ctx,
+            )
+            .await?;
+```
 
