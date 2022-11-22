@@ -143,15 +143,6 @@ postgres_client
 
 
 ```
-
-under the hood, it generates and executes code such as
-
-```SQL
-INSERT INTO {TABLE_NAME} SET value = $3) WHERE client_id = $1, key = $2
-ON CONFLICT ON CONSTRAINT {PK_NAME} DO UPDATE SET ($3)
-```
-
-
 ```rust
 
 // With telemetry
@@ -162,6 +153,12 @@ postgres_client.insert_or_update_db_entity(&insert_or_update_entity, TABLE_NAME,
             
 ```
 
+under the hood, it generates and executes code such as
+
+```SQL
+INSERT INTO {TABLE_NAME} SET value = $3) WHERE client_id = $1, key = $2
+ON CONFLICT ON CONSTRAINT {PK_NAME} DO UPDATE SET ($3)
+```
 
 ### Select use-case
 
