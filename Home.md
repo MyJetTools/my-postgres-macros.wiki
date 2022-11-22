@@ -42,12 +42,12 @@ let insert_entity = KeyValueDto {
             key,
             value,
         };
-
-//With no telemetry
             
 postgres_client.insert_db_entity(&insert_entity, TABLE_NAME)
             .await?;
+```
 
+```rust
 //With telemetry
            
 let my_telemetry: Option<&MyTelemetry> = ..;
@@ -94,7 +94,9 @@ let update_entity = KeyValueDto {
 postgres_client
             .update_db_entity(&update_entity, TABLE_NAME)
             .await?;
+```
 
+```rust
 //With telemetry
            
 let my_telemetry: Option<&MyTelemetry> = ..;
@@ -106,7 +108,7 @@ postgres_client.update_db_entity(&update_entity, TABLE_NAME, my_telemetry)
 under the hood, it generates and executes code such as
 
 ```SQL
-INSERT INTO {TABLE_NAME} SET value = $3) WHERE client_id = $1, key = $2,
+INSERT INTO {TABLE_NAME} SET value = $3 WHERE client_id = $1, key = $2,
 ```
 
 ### Insert or Update use-case
@@ -142,6 +144,14 @@ postgres_client
 
 ```
 
+under the hood, it generates and executes code such as
+
+```SQL
+INSERT INTO {TABLE_NAME} SET value = $3) WHERE client_id = $1, key = $2
+ON CONFLICT ON CONSTRAINT {PK_NAME} DO UPDATE SET ($3)
+```
+
+
 ```rust
 
 // With telemetry
@@ -157,7 +167,7 @@ postgres_client.insert_or_update_db_entity(&insert_or_update_entity, TABLE_NAME,
 
 works as a simple SQL Request with Fields
 
-#### to get single row
+#### to get a single row
 
 ```rust
 
