@@ -35,7 +35,7 @@ this macro generates the method which we can use
 
 ```rust
 
-let client: tokio_postgres::Client = ...
+let postgres_client: MyPostgres = ...
 
 let insert_entity = KeyValueDto {
             client_id,
@@ -57,15 +57,18 @@ postgres_client.insert_db_entity(&insert_entity, TABLE_NAME, my_telemetry)
             
 ```
 
+under the hood, it generates and executes SQL code such as:
+
+```SQL
+INSERT INTO {TABLE_NAME} (client_id, key, value) VALUES ($1, $2, $3)
+```
 
 ### Update use-case
-
-Primary Key - is not participated in update operations as fields to update but used to identify the record we want to update;
 
 To mark primary keys attr #[primary_key] is used
 
 ```rust
-#[derive(PostgresUpdateModel)]
+#[derive(UpdateDbEntity)]
 pub struct KeyValueDto {
     #[primary_key]
     pub client_id: String,
@@ -80,7 +83,7 @@ which generates the code possible to use:
 
 ```rust
 
-let client: tokio_postgres::Client = ...
+let postgres_client: MyPostgres = ...
 
 let update_entity = KeyValueDto {
             client_id,
@@ -88,10 +91,22 @@ let update_entity = KeyValueDto {
             value,
         };
 
-update_entity
-            .update_db_entity(self.client.as_ref(), TABLE_NAME)
+postgres_client
+            .update_db_entity(&update_entity, TABLE_NAME)
+            .await?;
+
+//With telemetry
+           
+let my_telemetry: Option<&MyTelemetry> = ..;
+postgres_client.update_db_entity(&update_entity, TABLE_NAME, my_telemetry)
             .await?;
             
+```
+
+under the hood, it generates and executes code such as
+
+```SQL
+INSERT INTO {TABLE_NAME} SET value = $3) WHERE client_id = $1, key = $2,
 ```
 
 ### Insert or Update use-case
@@ -99,7 +114,7 @@ Primary Key - is not participated in update operations as fields to update but u
 
 To mark primary keys attr #[primary_key] is used
 
-as well requred the name of PartitionKey
+as well as required the name of PartitionKey
 
 ```rust
 
@@ -120,7 +135,7 @@ insert_or_update_entity
 
 ### Select use-case
 
-works as simple SQL Request with Fields
+works as a simple SQL Request with Fields
 
 #### to get single row
 
