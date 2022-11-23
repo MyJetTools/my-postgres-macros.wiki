@@ -73,7 +73,10 @@ pub struct GetInputParam {
 
 }
 
-let where = GetInputParam { from_amount: 5, to_amount : None}
+let where = GetInputParam { 
+  from_amount: 5, 
+  to_amount : None
+}
 ```
 
 Generates into
@@ -93,7 +96,10 @@ pub struct GetInputParam {
 
 }
 
-let where = GetInputParam { from_amount: 5, to_amount : Some(6)}
+let where = GetInputParam { 
+  from_amount: 5, 
+  to_amount : Some(6)
+}
 ```
 
 Generates into
