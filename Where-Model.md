@@ -60,3 +60,22 @@ Generates into
 ```SQL
 WHERE from_amount > $1 AND to_amount < $2 AND status IN ($3, $4, $5, ...)
 ```
+
+### Using the Option of Value
+```rust
+#[derive(WhereInputData)]
+pub struct GetInputParam {
+    #[operator(">")]
+    pub from_amount: i64,
+    #[operator("<")]
+    pub to_amount: Option<i64>,
+
+}
+
+let where = GetInputParam { from_amount: 5, to_amount : None}
+```
+
+Generates into
+```SQL
+WHERE from_amount > $1
+```
