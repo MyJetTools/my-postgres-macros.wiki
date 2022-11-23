@@ -108,7 +108,7 @@ postgres_client.update_db_entity(&update_entity, TABLE_NAME, my_telemetry)
 under the hood, it generates and executes code such as
 
 ```SQL
-INSERT INTO {TABLE_NAME} SET value = $3 WHERE client_id = $1, key = $2,
+INSERT INTO {TABLE_NAME} SET value = $3 WHERE client_id = $1 AND key = $2,
 ```
 
 ### Insert or Update use-case
@@ -156,7 +156,7 @@ postgres_client.insert_or_update_db_entity(&insert_or_update_entity, TABLE_NAME,
 under the hood, it generates and executes code such as
 
 ```SQL
-INSERT INTO {TABLE_NAME} SET value = $3) WHERE client_id = $1, key = $2
+INSERT INTO {TABLE_NAME} SET value = $3 WHERE client_id = $1 AND key = $2
 ON CONFLICT ON CONSTRAINT {PK_NAME} DO UPDATE SET ($3)
 ```
 
@@ -198,8 +198,46 @@ postgres_client.insert_db_entity_if_not_exists(&insert_entity, TABLE_NAME, PK_NA
 under the hood, it generates and executes code such as
 
 ```SQL
-INSERT INTO {TABLE_NAME} SET value = $3) WHERE client_id = $1, key = $2
+INSERT INTO {TABLE_NAME} SET value = $3 WHERE client_id = $1 AND key = $2
 ON CONFLICT DO NOTHING
+```
+
+### Delete use-case
+
+```rust
+
+#[derive(WhereInputData)]
+pub struct WhereInputData {
+    pub client_id: String,
+    pub key: String,
+}
+
+let postgres_client: MyPostgres = ...
+
+let where_dto = WhereInputData {
+            client_id: ...,
+            key: ..,
+        };
+
+postgres_client
+            .delete_db_entity(&where_dto, TABLE_NAME)
+            .await?;
+
+```
+```rust
+
+// With telemetry
+           
+let my_telemetry: Option<&MyTelemetry> = ..;
+postgres_client.delete_db_entity(&where_dto, TABLE_NAME, my_telemetry)
+            .await?;
+            
+```
+
+under the hood, it generates and executes code such as
+
+```SQL
+DELETE TABLE {TABLE_NAME} WHERE client_id = $1 AND key = $2
 ```
 
 
