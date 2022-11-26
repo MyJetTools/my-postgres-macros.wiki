@@ -119,7 +119,7 @@ as well as the name of the primary key is required
 
 
 ```rust
-#[derive(InsertOrUpdateDbEntity)]
+#[derive(InsertDbEntity, UpdateDbEntity)]
 pub struct KeyValueDto {
     #[primary_key]
     pub client_id: String,
