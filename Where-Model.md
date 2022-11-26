@@ -5,7 +5,7 @@ Single Model generates AND bounded where the condition
 ### Plain simple Fields
 
 ```rust
-#[derive(WhereInputData)]
+#[derive(WhereDbModel)]
 pub struct GetInputParam {
     pub client_id: String,
     pub key: String,
@@ -28,7 +28,7 @@ Supported operators
 
 
 ```rust
-#[derive(WhereInputData)]
+#[derive(WhereDbModel)]
 pub struct GetInputParam {
     #[operator(">")]
     pub from_amount: i64,
@@ -46,7 +46,7 @@ WHERE from_amount > $1 AND to_amount < $2
 ### In Operator
 
 ```rust
-#[derive(WhereInputData)]
+#[derive(WhereDbModel)]
 pub struct GetInputParam {
     #[operator(">")]
     pub from_amount: i64,
@@ -65,7 +65,7 @@ WHERE from_amount > $1 AND to_amount < $2 AND status IN ($3, $4, $5, ...)
 
 None value makes where statement renderer skipping the value at all;
 ```rust
-#[derive(WhereInputData)]
+#[derive(WhereDbModel)]
 pub struct GetInputParam {
     #[operator(">")]
     pub from_amount: i64,
@@ -88,7 +88,7 @@ WHERE from_amount > $1
 But
 
 ```rust
-#[derive(WhereInputData)]
+#[derive(WhereDbModel)]
 pub struct GetInputParam {
     #[operator(">")]
     pub from_amount: i64,
@@ -116,7 +116,7 @@ Attributes #[limit] and #[offset] can be used.
 Option type is applicable to skip rendering the skip or offset statement;
 
 ```rust
-#[derive(WhereInputData)]
+#[derive(WhereDbModel)]
 pub struct GetInputParam {
     pub asset_id: String,
 
@@ -142,7 +142,7 @@ SQL field FROM {TABLE_NAME} LIMIT {$1} OFFSET {2}
 For where Model
 
 ```rust
-#[derive(WhereInputData)]
+#[derive(WhereDbModel)]
 pub struct GetInputParam {
     pub asset_id: String,
 
