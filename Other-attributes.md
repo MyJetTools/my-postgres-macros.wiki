@@ -19,7 +19,7 @@ pub struct WhereDto {
 Ignores field from SQL rendering if the value of the field is none
 
 ```RUST
-#[derive(SelectDbEntity)]
+#[derive(WhereInputData)]
 pub struct WhereDto {
 
  #[ignore_if_null]
@@ -35,7 +35,7 @@ the text value of the table cell can be deserialized into JSON
 
 ```RUST
 #[derive(SelectDbEntity)]
-pub struct WhereDto {
+pub struct MyDto {
 
  #[json]
  pub dt_from: String,
@@ -51,7 +51,7 @@ Fields that are marked by these attributes - are used to render Order by part of
 
 ```RUST
 #[derive(SelectDbEntity)]
-pub struct WhereDto {
+pub struct MyDto {
 
  #[order_by]
  pub dt_from: String,
