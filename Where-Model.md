@@ -63,6 +63,7 @@ WHERE from_amount > $1 AND to_amount < $2 AND status IN ($3, $4, $5, ...)
 
 ### Using the Option of Value
 
+None value makes where statement renderer skipping the value at all;
 ```rust
 #[derive(WhereInputData)]
 pub struct GetInputParam {
