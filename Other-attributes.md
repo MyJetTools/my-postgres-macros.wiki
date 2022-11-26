@@ -1,7 +1,22 @@
+### #[ignore]
+
+
+Ignores field from SQL rendering
+
+```RUST
+#[derive(SelectDbEntity)]
+pub struct WhereDto {
+
+ #[ignore]
+ pub dt_from: Option<DateTimeAsMicroseconds>,
+
+}
+```
+
 ### #[ignore_if_null]
 
 
-Ignores field from SQL rendering if null
+Ignores field from SQL rendering if the value of the field is none
 
 ```RUST
 #[derive(SelectDbEntity)]
