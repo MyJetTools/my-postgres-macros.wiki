@@ -4,7 +4,7 @@
 Ignores field from SQL rendering if null
 
 ```RUST
-#[derive(WhereInputData)]
+#[derive(SelectDbEntity)]
 pub struct WhereDto {
  #[ignore_if_null]
  pub dt_from: Option<DateTimeAsMicroseconds>
@@ -14,10 +14,10 @@ pub struct WhereDto {
 
 ### #[Json]
 
-text value of table cell can be deserialized into Json
+the text value of the table cell can be deserialized into JSON
 
 ```RUST
-#[derive(WhereInputData)]
+#[derive(SelectDbEntity)]
 pub struct WhereDto {
  #[json]
  pub dt_from: String
