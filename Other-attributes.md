@@ -19,7 +19,7 @@ pub struct WhereDto {
 Ignores field from SQL rendering if the value of the field is none
 
 ```RUST
-#[derive(WhereInputData)]
+#[derive(WhereDbModel)]
 pub struct WhereDto {
 
  #[ignore_if_null]
@@ -79,7 +79,7 @@ If the column name is different from the struct name - db_field_name can be used
 
 ```RUST
 
-#[derive(WhereInputData)]
+#[derive(WhereDbModel)]
 pub struct WhereDto<'s> {
 
     #[db_field_name(name = "dt")]
