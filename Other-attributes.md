@@ -58,5 +58,20 @@ pub struct StatisticsDto {
 }
 ```
 
+### #[db_field_name]
+
+If the column name is different from the struct name - db_field_name can be used to map them
+
+```RUST
+
+#[derive(WhereInputData)]
+pub struct WhereDto<'s> {
+
+    #[db_field_name(name = "dt")]
+    pub dt_to: Option<DateTimeAsMicroseconds>,
+
+}
+```
+
 
 
