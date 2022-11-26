@@ -42,11 +42,11 @@ pub struct WhereDto {
  pub dt_from: String,
 
 }
-
+```
 
 ### #[sql]
 
-When SQL renderer renders select columns, one of the columns can be replaced by whatever is set into #[sql] attribute
+When the SQL renderer renders select columns, one of the columns can be replaced by whatever is set into #[sql] attribute
 
 ```RUST
 #[derive(SelectDbEntity)]
