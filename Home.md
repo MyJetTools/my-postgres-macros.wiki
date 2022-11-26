@@ -401,3 +401,35 @@ let db_rows: Vec<KeyValueDto> = postgress_client
             )
             .await?;
 ```
+
+### Group By select rows
+
+To Make sure we group_by line is generated, $[sql] and #[group_by] attributes can be used
+
+```rust
+#[derive(BulkSelectDbEntity)]
+pub struct AmountOfAssetsDto {
+    #[sql("count(*)::int")]
+    pub count: i32,
+    #[group_by]
+    pub asset_id: String,
+}
+
+#[derive(WhereInputData)]
+pub struct WhereDto<'s> {
+    pub client_id: &'s str,
+}
+
+let result: Vec<AmountOfAssetsDto> = self.postgress
+            .query_rows(TABLE_NAME, &where_dto)
+            .await
+            .unwrap()
+
+
+```
+
+would be turned into SQL Statement
+
+```SQL
+SELECT count(*)::int as count,asset_id FROM operations_history WHERE client_id=$1 GROUP BY asset_id
+```
