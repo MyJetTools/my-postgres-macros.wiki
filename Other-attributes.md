@@ -42,3 +42,21 @@ pub struct WhereDto {
  pub dt_from: String,
 
 }
+
+
+### #[sql]
+
+When SQL renderer renders select columns, one of the columns can be replaced by whatever is set into #[sql] attribute
+
+```
+#[derive(SelectDbEntity)]
+pub struct StatisticsDto {
+    #[sql("count(*)::int")]
+    pub count: i32,
+    #[group_by]
+    pub asset_id: String,
+}
+```
+
+
+
