@@ -135,3 +135,29 @@ Generates into
 ```SQL
 SQL field FROM {TABLE_NAME} LIMIT {$1} OFFSET {2}
 ```
+
+
+### IS_NULL and IS_NOT_NULL
+
+For where Model
+
+```rust
+#[derive(WhereInputData)]
+pub struct GetInputParam {
+    pub asset_id: String,
+
+    #[limit]
+    pub limit: usize,
+
+    #[offset]
+    pub offset: usize,
+
+}
+
+
+```
+
+Generates into
+```SQL
+SQL field FROM {TABLE_NAME} LIMIT {$1} OFFSET {2}
+```
