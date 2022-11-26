@@ -48,7 +48,7 @@ pub struct WhereDto {
 
 When SQL renderer renders select columns, one of the columns can be replaced by whatever is set into #[sql] attribute
 
-```
+```RUST
 #[derive(SelectDbEntity)]
 pub struct StatisticsDto {
     #[sql("count(*)::int")]
