@@ -206,15 +206,15 @@ ON CONFLICT DO NOTHING
 
 ```rust
 
-#[derive(WhereInputData)]
-pub struct WhereInputData {
+#[derive(WhereDbModel)]
+pub struct WhereModel {
     pub client_id: String,
     pub key: String,
 }
 
 let postgres_client: MyPostgres = ...
 
-let where_dto = WhereInputData {
+let where_dto = WhereModel {
             client_id: ...,
             key: ..,
         };
@@ -251,7 +251,7 @@ Requires two types of model:
 
 ```rust
 
-#[derive(WhereInputData)]
+#[derive(WhereDbModel)]
 pub struct GetInputParam {
     pub client_id: String,
     pub key: String,
@@ -295,7 +295,7 @@ SELECT client_id, key, value FROM {TABLE_NAME} WHERE client_id = $1 AND key = $2
 
 ```rust
 
-#[derive(WhereInputData)]
+#[derive(WhereDbModel)]
 pub struct GetInputParam {
     pub client_id: String,
     pub key: String,
@@ -415,7 +415,7 @@ pub struct AmountOfAssetsDto {
     pub asset_id: String,
 }
 
-#[derive(WhereInputData)]
+#[derive(WhereDbModel)]
 pub struct WhereDto<'s> {
     pub client_id: &'s str,
 }
