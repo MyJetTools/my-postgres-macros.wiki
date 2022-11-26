@@ -359,7 +359,7 @@ let db_rows: Vec<KeyValueDto> = postgress_client.bulk_query_rows(&select_builder
 or - if let's say we do not want optional values - we can transform them with the request with transformation
 
 ```rust
-#[derive(BulkSelectDbEntity)]
+#[derive(SelectDbEntity, BulkSelectDbEntity)]
 pub struct BulkSelectKeyValueDto {
     #[line_no]
     pub line_no: i32,
