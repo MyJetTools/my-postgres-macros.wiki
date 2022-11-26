@@ -107,3 +107,31 @@ Generates into
 ```SQL
 WHERE from_amount > $1 AND to_amount < $2
 ```
+
+
+### Limit and Offset
+
+Attributes #[limit] and #[offset] can be used.
+
+Option type is applicable to skip rendering the skip or offset statement;
+
+```rust
+#[derive(WhereInputData)]
+pub struct GetInputParam {
+    pub asset_id: String,
+
+    #[limit]
+    pub limit: usize,
+
+    #[offset]
+    pub offset: usize,
+
+}
+
+
+```
+
+Generates into
+```SQL
+SQL ..... LIMIT {$1} OFFSET {2}
+```
