@@ -133,5 +133,5 @@ pub struct GetInputParam {
 
 Generates into
 ```SQL
-SQL ..... LIMIT {$1} OFFSET {2}
+SQL field FROM {TABLE_NAME} LIMIT {$1} OFFSET {2}
 ```
