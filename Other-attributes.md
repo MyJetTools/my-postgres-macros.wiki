@@ -1,4 +1,4 @@
-### #[Ignore_if_null]
+### #[ignore_if_null]
 
 
 Ignores field from SQL rendering if null
@@ -14,7 +14,7 @@ pub struct WhereDto {
 ```
 
 
-### #[Json]
+### #[json]
 
 the text value of the table cell can be deserialized into JSON
 
@@ -27,3 +27,18 @@ pub struct WhereDto {
 
 }
 ```
+
+### #[order_by] and #[order_by_desc]
+
+Fields that are marked by these attributes - are used to render Order by part of SQL statement.
+
+
+
+```RUST
+#[derive(SelectDbEntity)]
+pub struct WhereDto {
+
+ #[order_by]
+ pub dt_from: String,
+
+}
