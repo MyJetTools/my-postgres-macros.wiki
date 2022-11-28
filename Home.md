@@ -340,7 +340,7 @@ line_no - is mandatory field which maps bulk requests with bulk responses
 
 
 ```rust
-#[derive(BulkSelectDbEntity)]
+#[derive(BulkSelectDbEntity, SelectDbEntity)]
 pub struct BulkSelectKeyValueDto {
     #[line_no]
     pub line_no: i32,
