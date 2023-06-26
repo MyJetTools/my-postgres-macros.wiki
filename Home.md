@@ -469,7 +469,7 @@ my_postgres.concurrent_insert_or_update_single_entity(
             Some(TestETagDto {
                 id: 1,
                 date: DateTimeAsMicroseconds::now(),
-                e_tag: 1,
+                e_tag: 0, // Put random value here. It will be updated when inserted
             })
         },
         |itm| {
