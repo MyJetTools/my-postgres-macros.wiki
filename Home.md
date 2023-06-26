@@ -454,6 +454,11 @@ pub struct TestETagDto {
     pub e_tag: i64,
 }
 
+#[derive(WhereDbModel)]
+pub struct ETagWHere {
+    pub id: i32,
+}
+
 
 let entity = TestETagDto{...}
 
