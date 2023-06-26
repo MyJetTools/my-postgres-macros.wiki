@@ -402,7 +402,7 @@ let db_rows: Vec<KeyValueDto> = postgress_client
             .await?;
 ```
 
-### Group By select rows
+### Group By selecting rows
 
 To Make sure we group_by line is generated, $[sql] and #[group_by] attributes can be used
 
@@ -433,3 +433,45 @@ would be turned into SQL Statement
 ```SQL
 SELECT count(*)::int as count,asset_id FROM operations_history WHERE client_id=$1 GROUP BY asset_id
 ```
+
+### Concurrent insert or update
+
+Field e_tag of type i64 is needed;
+
+This field is used to
+
+```rust
+#[derive(SelectDbEntity, InsertDbEntity, UpdateDbEntity)]
+pub struct TestETagDto {
+    #[primary_key]
+    pub id: i32,
+
+    #[sql_type("timestamp")]
+    pub date: DateTimeAsMicroseconds,
+
+    #[db_field_name("etag")]
+    #[e_tag]
+    pub e_tag: i64,
+}
+
+
+let entity = TestETagDto{...}
+
+my_postgres.concurrent_insert_or_update_single_entity(
+        "test-table",
+        &ETagWHere { id: 1 },
+        || {
+            Some(TestETagDto {
+                id: 1,
+                date: DateTimeAsMicroseconds::now(),
+                e_tag: 1,
+            })
+        },
+        |itm| {
+            itm.date = DateTimeAsMicroseconds::now();
+            true
+        },
+    );
+
+```
+
