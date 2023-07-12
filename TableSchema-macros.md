@@ -36,7 +36,54 @@ pub struct KeyValueDto {
 
 ## #[db_index]
 
-Is used to specify additional index to be created
+This attribute is used to specify additional indexes to be created during the schema validation process
+
+A general example of the usage of the DbIndex
+```rust
+#[derive(InsertDbEntity, TableSchema)]
+pub struct ClientCredentialsDto {
+    #[primary_key(0)]
+    pub id: String,
+    #[db_index(id:0, index_name: "email_idx", is_unique: true, order: "ASC")]
+    pub email: String,
+    pub hash: String,
+    pub rnd: String,
+    pub process_id: String,
+    #[sql_type("timestamp")]
+    pub created: DateTimeAsMicroseconds,
+}
+```
+
+In this example, the email property will be mapped to the indexed column in DB by the index with the name **email_ids**, which will be unique with ordering as **ASC**.
+
+The order parameter of the index can have two options:
+* ASC,
+* DESC
+
+
+If we want an index with two or more fields, then every **#[db_index]** parameter should be the same for all attributes marked by the **#[db_index]** attribute except the **id** parameter, which is used to order the property to create the index. 
+
+```rust
+A general example of the usage of the DbIndex
+```rust
+#[derive(InsertDbEntity, TableSchema)]
+pub struct ClientCredentialsDto {
+    #[primary_key(0)]
+   #[db_index(id:0, index_name: "some_idx", is_unique: true, order: "ASC")]
+    pub id: String,
+    #[db_index(id:1, index_name: "some_idx", is_unique: true, order: "ASC")]
+    pub email: String,
+    pub hash: String,
+    pub rnd: String,
+    pub process_id: String,
+    #[sql_type("timestamp")]
+    pub created: DateTimeAsMicroseconds,
+}
+```
+
+
+
+
 
 
 ## Other field Attributes used by the macros TableSchema
