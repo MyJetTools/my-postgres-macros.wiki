@@ -61,7 +61,16 @@ The order parameter of the index can have two options:
 * DESC
 
 
-If we want an index with two or more fields, then every **#[db_index]** parameter should be the same for all attributes marked by the **#[db_index]** attribute except the **id** parameter, which is used to order the property to create the index. 
+If we want an index with two or more fields, please mark **#[db_index]** attribute several properties with the condition:
+
+This fields should have the same value:
+* index_name;
+* is_unique;
+
+Other fields:
+* id- must be unique;
+* order - specifies index value;
+
 
 ```rust
 A general example of the usage of the DbIndex
