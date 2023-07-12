@@ -23,20 +23,6 @@ Example of the table schema with the primary key, which includes two fields:
 ```rust
 #[derive(SelectDbEntity, InsertDbEntity, UpdateDbEntity)]
 pub struct KeyValueDto {
-    #[primary_key] //First Primary key field
-    pub client_id: String,
-    #[primary_key] //Second Primary Key field
-    pub key: String,
-    pub value: String,
-}
-
-```
-
-The same example can be written another way by adding the primary key column order.
-
-```rust
-#[derive(SelectDbEntity, InsertDbEntity, UpdateDbEntity)]
-pub struct KeyValueDto {
     #[primary_key(1)] //Second Primary Key field
     pub key: String,
     #[primary_key(0)] //First Primary key field
@@ -48,9 +34,9 @@ pub struct KeyValueDto {
 
 > The index of the primary key can be 0,1,2 or 1,2,3, or 10,20,30. It helps the table schema engine to understand which field goes first, which one goes second etc.
 
-## #[index]
+## #[db_index]
 
-ToBe Written
+Is used to specify additional index to be created
 
 
 ## Other field Attributes used by the macros TableSchema
