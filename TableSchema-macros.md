@@ -46,4 +46,4 @@ pub struct KeyValueDto {
 
 ```
 
-The index of the primary key can be 0,1,2 or 1,2,3, or 10,20,30. It helps table schema engine to understand which field goes first, which one second etc.
+> The index of the primary key can be 0,1,2 or 1,2,3, or 10,20,30. It helps table schema engine to understand which field goes first, which one second etc.
