@@ -106,6 +106,33 @@ Same usage as here: https://github.com/MyJetTools/my-postgres-macros/wiki/Other-
 * ignore_table_column - ignores column to be a part of the table schema
 
 
+## How to verify schema
+
+Usually - if we create a repository object which uses Postgres as a Database, we can verify the schema on Postgres creation phase.
+
+```rust
+pub const TABLE_NAME: &str = "key_value";
+pub const PK_NAME: &str = "key_value_pk";
+
+pub struct KeyValueRepo {
+    postgres: MyPostgres,
+}
+
+impl KeyValueRepo {
+    pub async fn new(settings: Arc<crate::settings::SettingsReader>) -> Self {
+        Self {         
+            postgres: MyPostgres::new(
+                crate::app::APP_NAME.to_string(),
+                settings,
+                my_logger::LOGGER.clone(),
+            )
+            .with_table_schema_verification::<KeyValueDto>(TABLE_NAME, PK_NAME.to_string().into())
+            .await,
+        }
+    }
+}
+```
+
 ## Tests
 
 All the unit tests can be found here:
