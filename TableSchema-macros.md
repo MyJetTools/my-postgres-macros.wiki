@@ -61,9 +61,9 @@ The order parameter of the index can have two options:
 * DESC
 
 
-If we want an index with two or more fields, please mark **#[db_index]** attribute several properties with the condition:
+If we want an index with two or more fields, please mark **#[db_index]** attribute each property which should be a part of the index with the conditions:
 
-This fields should have the same value:
+The following fields should have the same value to combine them into single index:
 * index_name;
 * is_unique;
 
