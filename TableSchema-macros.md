@@ -106,7 +106,7 @@ Same usage as here: https://github.com/MyJetTools/my-postgres-macros/wiki/Other-
 * ignore_table_column - ignores column to be a part of the table schema
 
 
-## How to verify schema
+## How to verify and synchronize schema
 
 Usually - if we create a repository object which uses Postgres as a Database, we can verify the schema on Postgres creation phase.
 
@@ -132,6 +132,8 @@ impl KeyValueRepo {
     }
 }
 ```
+
+The results of the schema verification and synchronization can be seen in the logs;
 
 ## Tests
 
