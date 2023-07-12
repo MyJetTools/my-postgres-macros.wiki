@@ -37,10 +37,10 @@ The same example can be written another way by adding the primary key column ord
 ```rust
 #[derive(SelectDbEntity, InsertDbEntity, UpdateDbEntity)]
 pub struct KeyValueDto {
-    #[primary_key(0)] //First Primary key field
-    pub client_id: String,
     #[primary_key(1)] //Second Primary Key field
     pub key: String,
+    #[primary_key(0)] //First Primary key field
+    pub client_id: String,
     pub value: String,
 }
 
