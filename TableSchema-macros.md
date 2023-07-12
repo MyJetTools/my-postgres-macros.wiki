@@ -97,13 +97,12 @@ pub struct ClientCredentialsDto {
 
 ## Other field Attributes used by the macros TableSchema
 
-* db_field_name
-* sql_type
+* #[db_field_name]
+* #[sql_type]
 
 Same usage as here: https://github.com/MyJetTools/my-postgres-macros/wiki/Other-attributes
 
-
-* ignore_table_column - ignores column to be a part of the table schema
+* #[ignore_table_column] - ignores column to be a part of the table schema
 
 
 ## How to verify and synchronize schema
