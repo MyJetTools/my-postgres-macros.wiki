@@ -103,3 +103,5 @@ pub struct ClientCredentialsDto {
 Same usage as here: https://github.com/MyJetTools/my-postgres-macros/wiki/Other-attributes
 
 
+* ignore_table_column - ignores column to be a part of table schema
+
