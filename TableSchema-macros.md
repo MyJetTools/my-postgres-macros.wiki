@@ -8,8 +8,40 @@ The cases which are handled are listed here:
 * If Index does not exit - it's being created;
 * If Primary Key is different between DB and Model - it's being dropped and recreated;
 * If Index is different between DB and model - it's being dropped and recreated;
-* If the Column property is 'can be NULL' it can be changed to 'can not be null';
+* If the Column property is **can not be NULL**, it can be changed to **can be NULL**;
 
 
+What can not be done and can be considered as an improvement;
+
+* If the property type is different than a column type - it can not be changed since it can have data inside;
+* If the property can be Null - and we want to change it to - can be Null - it can not be changed since it can have null data inside the table already;
+
+
+
+Example of the table schema with the primary key, which includes two fields:
+
+```rust
+#[derive(SelectDbEntity, InsertDbEntity, UpdateDbEntity)]
+pub struct KeyValueDto {
+    #[primary_key] //First Primary key field
+    pub client_id: String,
+    #[primary_key] //Second Primary Key field
+    pub key: String,
+    pub value: String,
+}
+
+```
+
+The same example can be written another way by adding the primary key column order.
+
+```rust
+#[derive(SelectDbEntity, InsertDbEntity, UpdateDbEntity)]
+pub struct KeyValueDto {
+    #[primary_key(0)] //First Primary key field
+    pub client_id: String,
+    #[primary_key(1)] //Second Primary Key field
+    pub key: String,
+    pub value: String,
+}
 
 
