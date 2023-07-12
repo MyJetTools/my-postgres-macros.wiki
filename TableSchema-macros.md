@@ -13,8 +13,8 @@ The cases which are handled are listed here:
 
 What can not be done and can be considered as an improvement;
 
-* If the property type is different than a column type - it can not be changed since it can have data inside;
-* If the property can be Null - and we want to change it to - can be Null - it can not be changed since it can have null data inside the table already;
+* If the property type is different than a **column type** - it can not be changed since it can have data inside;
+* If the property **can be NULL** - and we want to change it to - **can not be NULL** - it can not be changed since it can have null data inside the table already;
 
 
 
