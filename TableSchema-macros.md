@@ -100,10 +100,11 @@ pub struct ClientCredentialsDto {
 * #[db_field_name]
 * #[sql_type]
 
+
 Same usage as here: https://github.com/MyJetTools/my-postgres-macros/wiki/Other-attributes
 
 * #[ignore_table_column] - ignores column to be a part of the table schema
-
+* #[default_value("my_value")] - uses at the moment - column is created to fill value in case of not nullable column
 
 ## How to verify and synchronize schema
 
@@ -133,6 +134,7 @@ impl KeyValueRepo {
 ```
 
 The results of the schema verification and synchronization can be seen in the logs;
+
 
 ## Tests
 
