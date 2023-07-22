@@ -104,11 +104,11 @@ pub struct ClientCredentialsDto {
 Same usage as here: https://github.com/MyJetTools/my-postgres-macros/wiki/Other-attributes
 
 * #[ignore_table_column] - ignores column to be a part of the table schema
-* #[default_value("my_value")] - uses at the moment - column is created to fill value in case of not nullable column
+* #[default_value("my_value")] - default value of column
 
 ## How to verify and synchronize schema
 
-Usually - if we create a repository object which uses Postgres as a Database, we can verify the schema on Postgres creation phase.
+Usually - if we create a repository object which uses Postgres as a Database, we can verify the schema on the Postgres creation phase.
 
 ```rust
 pub const TABLE_NAME: &str = "key_value";
