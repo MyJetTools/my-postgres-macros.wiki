@@ -13,8 +13,7 @@ pub struct WhereDto {
 }
 ```
 
-### #[ignore_if_null]
-
+### #[ignore_if_none]
 
 Ignores field from SQL rendering if the value of the field is none
 
@@ -26,6 +25,17 @@ pub struct WhereDto {
  pub dt_from: Option<DateTimeAsMicroseconds>,
 
 }
+```
+
+
+### #[wrap_column_name]
+
+If you column name is the same as reserved word - use this attribute to make sure it wrapped to quotes during SQL rendering
+
+```SQL
+SELECT column_name FROM xxxx // without #[wrap_column_name]
+
+SELECT 'column_name' FROM xxxx // with #[wrap_column_name]
 ```
 
 
@@ -87,6 +97,8 @@ pub struct WhereDto<'s> {
 
 }
 ```
+
+
 
 
 
