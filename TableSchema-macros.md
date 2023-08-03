@@ -106,6 +106,36 @@ Same usage as here: https://github.com/MyJetTools/my-postgres-macros/wiki/Other-
 * #[ignore_table_column] - ignores column to be a part of the table schema
 * #[default_value("my_value")] - default value of column
 
+## #[default_value] - reading default value from enum
+
+To read default value from enum - Enum case must be marked with attribute #[default_value]
+
+```rust
+
+    #[derive(DbEnumAsI32)]
+    pub enum MyEnum {
+        #[enum_case(0)]
+        Field1,
+        #[default_value]
+        #[enum_case(1)]
+        Field2,
+    }
+```
+
+This opens the ability to mark table schema field default without specifing the value. Value is read from the structure attribute
+
+```rust
+#[derive(TableSchema)]
+pub struct TableSchemaModel {
+   // Other fields....
+   #[default_value]
+   pub enum_field: MyEnum,
+}
+
+```
+
+
+
 ## How to verify and synchronize schema
 
 Usually - if we create a repository object which uses Postgres as a Database, we can verify the schema on the Postgres creation phase.
