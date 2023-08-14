@@ -407,7 +407,7 @@ let db_rows: Vec<KeyValueDto> = postgress_client
 To Make sure we group_by line is generated, $[sql] and #[group_by] attributes can be used
 
 ```rust
-#[derive(BulkSelectDbEntity)]
+#[derive(SelectDbEntity)]
 pub struct AmountOfAssetsDto {
     #[sql("count(*)::int")]
     pub count: i32,
@@ -432,6 +432,22 @@ would be turned into SQL Statement
 
 ```SQL
 SELECT count(*)::int as count,asset_id FROM operations_history WHERE client_id=$1 GROUP BY asset_id
+```
+
+
+as well - structs of my_postgres::group_by_fields can be used.
+
+Example
+```rust
+
+use my_postgres::GroupByCount;
+
+#[derive(SelectDbEntity)]
+pub struct StatisticsModel {
+    #[group_by]
+    pub level: LogLevelDto,
+    pub count: GroupByCount,
+}
 ```
 
 ### Concurrent insert or update
