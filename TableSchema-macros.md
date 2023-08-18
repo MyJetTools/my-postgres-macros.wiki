@@ -226,7 +226,7 @@ which support params
 * operator_to -  if we want to use a field in a range search;
 * as_str - uses to generate &'s str instead of String type;
 * as_option - wrap type to option;
-* as_option - wrap type to vec;
+* as_vec - wrap type to vec;
 * ignore_if_none - add #[ignore_if_none]
 
 
@@ -235,7 +235,7 @@ Examples:
 ```rust
 #[derive(TableSchema)]
 pub struct MyTableModel {
-    #[generate_where_model(name:"ByTraderIdAndDateWhereModel", as_str)]
+    #[generate_where_model(name:"ByTraderIdAndDateWhereModel", as_str=true, as_vec=true)]
     #[db_column_name(name:"my_trader_id")]
     pub trader_id: String,
 
