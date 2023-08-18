@@ -225,6 +225,9 @@ which support params
 * operator_from - if we want to use a field in a range search;
 * operator_to -  if we want to use a field in a range search;
 * as_str - uses to generate &'s str instead of String type;
+* as_option - wrap type to option;
+* as_option - wrap type to vec;
+* ignore_if_none - add #[ignore_if_none]
 
 
 Examples:
