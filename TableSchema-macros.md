@@ -166,6 +166,56 @@ impl KeyValueRepo {
 The results of the schema verification and synchronization can be seen in the logs;
 
 
+## Generating Update Rust Structure Out of the Table Schema Struct.
+
+To Generate Update Structure - fields which are should be included to the structure must be marked with #[generate_update_model] attribute
+
+Attribute supports params:
+* name - Name of the Rust struct to be generated;
+* param_type - can have value either "where" or "update";
+
+```rust
+#[derive(TableSchema)]
+pub struct MyDto {
+    #[generate_update_model(name:"UpdateAcceptedDto", param_type:"where")]
+    pub id: String,
+    #[generate_update_model(name:"UpdateAcceptedDto", param_type:"update")]
+    pub accepted: Option<DateTimeAsMicroseconds>,
+}
+```
+
+This Attribute would generate struct
+```rust
+pub struct UpdateAcceptedDto {
+    pub accepted: Option<rust_extensions::date_time::DateTimeAsMicroseconds>,
+    pub id: String,
+}
+```
+
+which can be used at update fields scenario
+
+
+```rust
+    pub async fn make_deposit_accepted(
+        &self,
+        id: &str,
+        accept_time: DateTimeAsMicroseconds,
+        my_telemetry: &MyTelemetryContext,
+    ) -> Result<(), MyPostgresError> {
+        let update_model = UpdateAcceptedDto {
+            accepted: Some(accept_time),
+            id: id.to_string(),
+        };
+        self.postgres
+            .update_db_entity(&update_model, TABLE_NAME, Some(my_telemetry))
+            .await?;
+
+        Ok(())
+    }
+```
+
+
+
 ## Tests
 
 All the unit tests can be found here:
