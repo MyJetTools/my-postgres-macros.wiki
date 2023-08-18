@@ -258,7 +258,22 @@ pub struct ByTraderIdAndDateWhereModel<'s> {
 ```
 
 
+## Generating Select Rust Structure Out of the Table Schema Struct.
 
+Attribute #[generate_select_model("StructName")] would help
+
+```rust
+
+#[derive(TableSchema)]
+pub struct MyTableModel {
+    #[generate_where_model(name:"ByTraderIdAndDateWhereModel", as_str)]
+    #[db_column_name(name:"my_trader_id")]
+    pub trader_id: String,
+
+    #[sql_type("timestamp")]
+    pub date: DateTimeAsMicroseconds,
+}
+```
 
 
 ## Tests
