@@ -214,6 +214,51 @@ which can be used at update fields scenario
     }
 ```
 
+## Generating Where Rust Structure Out of the Table Schema Struct.
+
+To generate Where structure - fields must be marked with #[generate_where_model]
+
+which support params
+
+* name - Name of the struct to be generated;
+* operator - if we want to override operator for the where model;
+* operator_from - if we want to use a field in a range search;
+* operator_to -  if we want to use a field in a range search;
+* as_str - uses to generate &'s str instead of String type;
+
+
+Examples:
+
+```rust
+#[derive(TableSchema)]
+pub struct MyTableModel {
+    #[generate_where_model(name:"ByTraderIdAndDateWhereModel", as_str)]
+    #[db_column_name(name:"my_trader_id")]
+    pub trader_id: String,
+
+    #[sql_type("timestamp")]
+    #[generate_where_model(name:"ByTraderIdAndDateWhereModel", operator_from: ">", operator_to: "<")]
+    pub date: DateTimeAsMicroseconds,
+}
+
+// Auto Generates code
+#[derive(my_postgres_macros::WhereDbModel)]
+pub struct ByTraderIdAndDateWhereModel<'s> {
+    #[db_column_name("my_trader_id")]
+    pub trader_id: &'s str,
+    #[operator(">")]
+    #[sql_type("timestamp")]
+    #[db_column_name("date")]
+    pub date_from: rust_extensions::date_time::DateTimeAsMicroseconds,
+    #[operator("<")]
+    #[sql_type("timestamp")]
+    #[db_column_name("date")]
+    pub date_to: rust_extensions::date_time::DateTimeAsMicroseconds,
+}
+```
+
+
+
 
 
 ## Tests
