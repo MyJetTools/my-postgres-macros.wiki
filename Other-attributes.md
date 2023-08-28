@@ -112,7 +112,22 @@ pub struct TestWhereModel {
 Generates SQL similar to
 
 ```SQL
-"my_json_field"->'field_name'=$1
+"my_json_field"->>'field_name'=$1
+```
+
+
+```rust
+#[derive(WhereDbModel)]
+pub struct TestWhereModel {
+    #[inside_json("field_name.next_level")]
+    pub my_json_field: String,
+}
+``` 
+
+Generates SQL similar to
+
+```SQL
+"my_json_field"->'field_name'->>'next_level' =$1
 ```
 
 
