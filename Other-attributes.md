@@ -115,6 +115,7 @@ Generates SQL similar to
 "my_json_field"->>'field_name'=$1
 ```
 
+As well it's possible to have access to the second, third etc levels of json object
 
 ```rust
 #[derive(WhereDbModel)]
