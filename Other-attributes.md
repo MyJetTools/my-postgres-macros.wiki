@@ -98,6 +98,22 @@ pub struct WhereDto<'s> {
 }
 ```
 
+### #[inside_json("my_field")]
+Can be used as a part WhereDbModel only to give access to a field inside json field
+
+```rust
+#[derive(WhereDbModel)]
+pub struct TestWhereModel {
+    #[inside_json("field_name")]
+    pub my_json_field: String,
+}
+``` 
+
+Generates SQL similar to
+
+```SQL
+"my_json_field"->'field_name'=$1
+```
 
 
 
